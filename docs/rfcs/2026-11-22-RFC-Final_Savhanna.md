@@ -10,8 +10,8 @@ beenes@oregonstate.edu
 | Author | Savhanna Beene|
 | Date | 2026-11-18 |
 | Status | Proposed |
-| Decision Date | (fill when decided) |
-| Deciders | (who agreed to the outcome) |
+| Decision Date | TBD |
+| Deciders | YardWise Team |
 | Superseded By | 2026-10-25-RFC_Draft_Savhanna.md |
 
 ## Problem and Context
