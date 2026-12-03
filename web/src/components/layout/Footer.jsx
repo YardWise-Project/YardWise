@@ -1,46 +1,42 @@
 import { Link } from "react-router-dom";
 
-/* Shared footer component across all pages.*/
-
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="site-footer">
-      <div className="footer-container">
+    <footer className="border-t">
 
-        <div className="footer-section">
-          <h2>YardWise</h2>
-          <p>The New Way to Design & Build Your Yard.</p>
-          <p>Plan, design, and manage your garden and landscaping projects in one place. </p>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div className="space-y-3 lg:col-span-2">
+          <Link to="/" className="text-2xl font-semibold">YardWise</Link>
+
+          <p className="font-medium" style={{paddingTop: 20}}>The New Way to Design & Build Your Yard.</p>
+
+          <p className="max-w-md text-sm opacity-70">Plan, design, and manage your plants, garden, and
+            landscaping projects in one place.
+          </p>
         </div>
 
-        <div className="footer-section">
-          <h3>Explore</h3>
+        <div>
+          <h3 className="mb-4 text-lg font-semibold">Explore</h3>
 
-          <nav aria-label="Footer navigation">
-            <Link to="/">Home</Link>
-            <Link to="/plants">Plant Library</Link>
-            <Link to="/projects">Projects</Link>
-            <Link to="/recommendations">Recommendations</Link>
+          <nav aria-label="Footer navigation"className="flex flex-col items-start gap-3 text-sm">
+            <Link to="/" className="hover:underline">Home</Link>
+            <Link to="/plants" className="hover:underline">Plant Library</Link>
+            <Link to="/properties" className="hover:underline">Properties</Link>
+            <Link to="/projects" className="hover:underline">Projects</Link>
+            <Link to="/recommendations" className="hover:underline">Recommendations</Link>
           </nav>
         </div>
 
-        <div className="footer-section">
-          <h3>Account</h3>
+        <div>
+          <h3 className="mb-4 text-lg font-semibold">Account</h3>
 
-          <nav aria-label="Account links">
-            <Link to="/login">Login</Link>
-            <Link to="/register">Create Account</Link>
-            <Link to="/dashboard">Dashboard</Link>
+          <nav aria-label="Account navigation"className="flex flex-col items-start gap-3 text-sm">
+            <Link to="/login" className="hover:underline">Login</Link>
+            <Link to="/register" className="hover:underline">Create Account</Link>
+            <Link to="/dashboard" className="hover:underline">Dashboard</Link>
           </nav>
         </div>
-
-        {/* TODO:
-          - Improve footer styling
-          - Add responsive layout
-          - Update footer links as needed
-        */}
       </div>
     </footer>
   );
