@@ -5,7 +5,7 @@ export default function Navbar({ isLoggedIn = false }) {
     <header className="border-b">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
 
-        <Link to="/" className="text-xl font-semibold">YardWise</Link>
+        <Link to="/" className="text-3xl font-semibold">YardWise</Link>
 
         {/* Main navigation */}
         <nav aria-label="Main navigation"className="flex flex-wrap items-center gap-6 text-sm">
