@@ -9,9 +9,9 @@ export default function Footer() {
         <div className="space-y-3 lg:col-span-2">
           <Link to="/" className="text-2xl font-semibold">YardWise</Link>
 
-          <p className="font-medium">The New Way to Design & Build Your Yard.</p>
+          <p className="font-medium" style={{paddingTop: 20}}>The New Way to Design & Build Your Yard.</p>
 
-          <p className="max-w-md text-sm opacity-70">Plan, design, and manage your garden and
+          <p className="max-w-md text-sm opacity-70">Plan, design, and manage your plants, garden, and
             landscaping projects in one place.
           </p>
         </div>
