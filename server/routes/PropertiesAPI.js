@@ -9,8 +9,6 @@ import { getHardinessZone } from "../services/hardiness.js";
 
 const router = Router();
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 
 // Sunlight values
 const sunlightLevels = [
@@ -26,57 +24,7 @@ const locationFields = [
   "address","city","state","zip_code",
 ];
 
-// Authentication and Authorization
-// Verify the user's access token before accessing properties.
-async function authenticateUser(req, res, next) {
-  try {
-    const authorization = req.headers.authorization;
 
-    if (!authorization?.startsWith("Bearer ")) {
-      return res.status(401).json({
-        message: "Authentication is required.",
-      });
-    }
-
-    const token = authorization.slice(7);
-
-    // Create a Supabase client.
-    // This allows Supabase Row Level Security to identify the user.
-    const supabase = createClient(supabaseUrl, supabaseKey, {
-      global: {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-      },
-    });
-
-    const { data, error } = await supabase.auth.getUser(token);
-
-    if (error || !data.user) {
-      return res.status(401).json({
-        message: "Invalid or expired session.",
-      });
-    }
-
-    // Make the authenticated user and database client
-    // available to the property routes.
-    req.user = data.user;
-    req.supabase = supabase;
-
-    next();
-
-  } catch (error) {
-    console.error("Authentication error:", error.message);
-
-    res.status(500).json({
-      message: "Unable to authenticate user.",
-    });
-  }
-}
 
 // Environmental Information
 // Retrieve environmental information using property location.
