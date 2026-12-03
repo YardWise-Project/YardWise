@@ -1,9 +1,9 @@
 import { Router } from "express";
 
 // External API services.
-import { geocodeAddress } from "../services/geocoding.js";
-import { getSoilType } from "../services/soil.js";
-import { getHardinessZone } from "../services/hardiness.js";
+import { geocodeAddress } from "./services/geocoding.js";
+import { getSoilType } from "./services/soil.js";
+import { getHardinessZone } from "./services/hardiness.js";
 
 const router = Router();
 
