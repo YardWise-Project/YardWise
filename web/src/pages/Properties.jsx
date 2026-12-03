@@ -601,17 +601,17 @@ export default function Properties() {
 
             <div className="flex min-h-[400px] flex-col items-center justify-center p-8 text-center">
               <h2 className="text-2xl font-semibold">
-                {properties.length? "Select a Property" : "Your Outdoor Space Starts Here"}
+                {properties.length? "Select a Property" : ""}
               </h2>
 
               <p className="mt-3 max-w-sm text-sm opacity-70">{properties.length
                   ? "Choose a property to view and manage its information."
-                  : "Create your first property to organize your outdoor spaces and prepare for personalized landscaping recommendations."}
+                  : "Add your property to begin your projects."}
               </p>
 
               {properties.length === 0 && (
                 <button type="button" className={`${buttonStyle} mt-6`} onClick={() => openForm()}>
-                  Create Your First Property
+                  Create Your Property
                 </button>
               )}
             </div>

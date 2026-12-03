@@ -1,44 +1,34 @@
 import { Link, NavLink } from "react-router-dom";
 
-/**
- * Shared navigation across all pages.
- * Displays different links based on login status.
- */
-
 export default function Navbar({ isLoggedIn = false }) {
   return (
-    <header className="navbar">
-      <Link to="/" className="navbar-logo">
-        YardWise
-      </Link>
+    <header className="border-b">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
 
-      <nav className="navbar-links" aria-label="main">
-        <NavLink to="/" end>Home</NavLink>
+        <Link to="/" className="text-xl font-semibold">YardWise</Link>
 
-        {isLoggedIn ? (
-          <>
-            <NavLink to="/dashboard">Dashboard</NavLink>
-            <NavLink to="/projects">Projects</NavLink>
-            <NavLink to="/properties">Properties</NavLink>
-            <NavLink to="/recommendations">Recommendations</NavLink>
-            <NavLink to="/plants">Plants</NavLink>
-            <NavLink to="/reminders">Reminders</NavLink>
-            <NavLink to="/settings">Settings</NavLink>
-          </>
-        ) : (
-          <>
-            <NavLink to="/login">Login</NavLink>
-            <NavLink to="/register">Sign Up</NavLink>
-          </>
-        )}
-      </nav>
+        {/* Main navigation */}
+        <nav aria-label="Main navigation"className="flex flex-wrap items-center gap-6 text-sm">
 
-      {/* TODO:
-        - Connect login status to Supabase Auth
-        - Display navigation based on authentication status
-        - Add logout functionality
-        - Add responsive mobile navigation
-      */}
+          {/* Authenticated navigation */}
+          {isLoggedIn ? (
+            <>
+              <NavLink to="/dashboard" className="hover:underline">Dashboard</NavLink>
+              <NavLink to="/projects" className="hover:underline">Projects</NavLink>
+              <NavLink to="/properties" className="hover:underline">Properties</NavLink>
+              <NavLink to="/recommendations" className="hover:underline">Recommendations </NavLink>
+              <NavLink to="/plants" className="hover:underline">Plants</NavLink>
+              <NavLink to="/reminders" className="hover:underline">Reminders</NavLink>
+              <NavLink to="/settings" className="hover:underline">Settings</NavLink>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className="hover:underline">Login</NavLink>
+              <NavLink to="/register"className="rounded-md border px-4 py-2 hover:opacity-70">Sign Up</NavLink>
+            </>
+          )}
+        </nav>
+      </div>
     </header>
   );
 }
