@@ -24,7 +24,7 @@ export default function Navbar({ isLoggedIn = false }) {
           ) : (
             <>
               <NavLink to="/login" className="hover:underline">Login</NavLink>
-              <NavLink to="/register"className="rounded-md border px-4 py-2 hover:opacity-70">Sign Up</NavLink>
+              <NavLink to="/register"className="hover:underline">Sign Up</NavLink>
             </>
           )}
         </nav>
