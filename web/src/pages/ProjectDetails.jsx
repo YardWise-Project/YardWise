@@ -146,7 +146,7 @@ export default function ProjectDetails() {
         </div>
       )}
 
-      <section className="rounded-xl border">
+      <section >
 
         {/* Project overview heading */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b p-6">
