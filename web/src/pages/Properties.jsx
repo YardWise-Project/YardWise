@@ -373,7 +373,7 @@ export default function Properties() {
               aria-pressed={selectedPropertyId === property.id}
               disabled={isSaving}
               onClick={() => selectProperty(property.id)}
-              className={`w-full cursor-pointer rounded-lg border p-4 text-left hover:opacity-70 ${
+              className={`w-full cursor-pointer rounded-sm border p-4 text-left hover:opacity-70 ${
                 selectedPropertyId === property.id ? "ring-1 ring-current" : "" }`}>
               <p className="break-words text-sm font-semibold">{property.name}</p>
               <p className="mt-1 text-xs opacity-70">{formatLocation(property)}</p>
@@ -381,13 +381,13 @@ export default function Properties() {
             </button>
           ))}
           {filteredProperties.length === 0 && (
-            <p className="rounded-lg border border-dashed p-6 text-center text-sm opacity-70">
+            <p className="rounded-sm border border-dashed p-6 text-center text-sm opacity-70">
               {properties.length ? "No matching properties.": "No properties yet."}
             </p>
           )}
         </aside>
 
-        <section className="min-w-0 rounded-xl border">
+        <section className="min-w-0 ">
 
           {propertyForm ? (<form onSubmit={handleSubmit}>
               <fieldset disabled={isSaving} className="min-w-0">
