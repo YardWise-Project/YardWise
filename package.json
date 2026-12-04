@@ -20,7 +20,7 @@
   "scripts": {
     "dev": "concurrently \"npm:start\" \"npm:dev:frontend\"",
     "dev:frontend": "vite web",
-    "start": "node --env-file=server/.env server/src/server.js",
+    "start": "node server/src/server.js",
     "test": "vitest run server/tests",
     "lint": "eslint web",
     "build": "vite build web",
