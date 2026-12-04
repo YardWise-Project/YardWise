@@ -8,7 +8,7 @@ import { getHardinessZone } from "./services/hardiness.js";
 const router = Router();
 
 // Property location fields.
-const locationFields = [
+export const locationFields = [
   "address",
   "city",
   "state",

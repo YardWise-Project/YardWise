@@ -2,7 +2,12 @@ import { Router } from "express";
 import { requireAuth } from "../src/middleware/auth.js";
 
 // May replace with zod later
-import { validateBody } from "../ExternalAPIs/propertiesAPI.js";
+import {
+  validateBody,
+  getEnvironmentalData,
+  locationFields
+} from "../ExternalAPIs/propertiesAPI.js";
+
 
 
 const router = Router();
