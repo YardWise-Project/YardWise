@@ -1,15 +1,6 @@
 import { Router } from "express";
 import { requireAuth } from "../src/middleware/auth.js";
 
-// May replace with zod later
-import {
-  validateBody,
-  getEnvironmentalData,
-  locationFields
-} from "../ExternalAPIs/projectsAPI.js";
-
-
-
 const router = Router();
 
 // Get all projects belonging to logged in user.
