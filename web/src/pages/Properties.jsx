@@ -1,6 +1,6 @@
 // React state for property information, form inputs, and search. 
 import { useState } from "react";
-import { supabase } from ".../lib/supabase.js"
+import { supabase } from ".../lib/supabase.js";
 
 const sunlightLevels = [
   {
