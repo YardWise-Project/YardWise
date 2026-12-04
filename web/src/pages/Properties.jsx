@@ -1,5 +1,6 @@
 // React state for property information, form inputs, and search. 
 import { useState } from "react";
+import { supabase } from "../lib/supabase.js";
 
 const sunlightLevels = [
   {
@@ -250,19 +251,34 @@ export default function Properties() {
     setError("");
 
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
-      const response = await fetch(`${apiUrl}/api/properties/environment`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          address: property.address,
-          city: property.city,
-          state: property.state,
-          zip_code: property.zip_code,
-        }),
-        signal: AbortSignal.timeout(45000),
-      });
+    // Retrieve the current user's Supabase session.
+    const { data: { session }, error: sessionError } =
+      await supabase.auth.getSession();
 
+    // Verify that the user has a session.
+    if (sessionError || !session) {
+      setError("Please log in to manage your properties.");
+      return;
+    }
+
+    // Connect to the Express backend.
+    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+    // Retrieve environmental information using an authenticated request.
+    const response = await fetch(`${apiUrl}/api/properties/environment`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({
+        address: property.address,
+        city: property.city,
+        state: property.state,
+        zip_code: property.zip_code,
+      }),
+      signal: AbortSignal.timeout(45000),
+    });
       if (!response.ok) {
         throw new Error("Environmental lookup failed.");
       }
