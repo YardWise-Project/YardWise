@@ -1,5 +1,4 @@
-import { supabase } from "../lib/supabase";
-
+import { supabase } from "../../lib/supabase.js"
 // Register new user
 export async function registerUser(email, password) {
 	return supabase.auth.signUp({ email, password });
