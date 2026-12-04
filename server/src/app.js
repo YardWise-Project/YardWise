@@ -1,18 +1,22 @@
 import express from "express";
 import cors from "cors";
 
-import plantRoutes from "../routes/PlantAPI.js";
-import weatherRoutes from "../routes/WeatherAPI.js";
-import propertiesRoutes from "../routes/PropertiesAPI.js";
-import projectsRoutes from "../routes/ProjectsAPI.js";
-import tasksRoutes from "../routes/TasksAPI.js";
-import budgetRoutes from "../routes/BudgetAPI.js";
-import remindersRoutes from "../routes/RemindersAPI.js";
-import authRoutes from "../routes/AuthAPI.js";
+// Database routes.
+import plantRoutes from "../routes/Plant.js";
+import weatherRoutes from "../routes/Weather.js";
+import propertiesRoutes from "../routes/Properties.js";
+import projectsRoutes from "../routes/Projects.js";
+import tasksRoutes from "../routes/Tasks.js";
+import budgetRoutes from "../routes/Budget.js";
+import remindersRoutes from "../routes/Reminders.js";
+import authRoutes from "../routes/Auth.js";
+
+// External API routes.
+import propertiesAPI from "../ExternalAPIs/propertiesAPI.js";
 
 const app = express();
 
-// Middleware
+// Middleware.
 app.use(
   cors({
     origin: [
@@ -24,7 +28,10 @@ app.use(
 
 app.use(express.json());
 
-// API Routes
+// External API endpoints.
+app.use("/api/properties", propertiesAPI);
+
+// Application routes.
 app.use("/api/plants", plantRoutes);
 app.use("/api/weather", weatherRoutes);
 app.use("/api/properties", propertiesRoutes);
@@ -34,7 +41,7 @@ app.use("/api/projects/:projectId/budget", budgetRoutes);
 app.use("/api/reminders", remindersRoutes);
 app.use("/api/auth", authRoutes);
 
-// Health Check
+// Health check.
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
@@ -43,12 +50,11 @@ app.get("/api/health", (_req, res) => {
 });
 
 /* TODO:
-  - Add authentication API routes
+  - Complete authentication API routes
   - Add authentication and authorization middleware
-  - Connect API routes to Supabase
-  - Add input validation
+  - Connect application routes to Supabase
+  - Complete input validation
   - Add centralized error handling
 */
 
 export default app;
-
