@@ -1,34 +1,103 @@
 import { Router } from "express";
+import { requireAuth } from "../src/middleware/auth.js";
+
+// May replace with zod later
+import {
+  validateBody,
+  getEnvironmentalData,
+  locationFields
+} from "../ExternalAPIs/projectsAPI.js";
+
+
 
 const router = Router();
 
-// Get all projects
-router.get("/", (_req, res) => {
-  res.json({
-    message: "Get all projects",
-  });
-});
+// Get all projects belonging to logged in user.
+router.get("/", requireAuth, async (req, res, next) => {
 
-// Get a specific project
-router.get("/:projectId", (req, res) => {
-  res.json({
-    message: "Get project details",
-    projectId: req.params.projectId,
-  });
-});
+  const { data } = await req.supabase
+    .from("projects")
+    .select("*")
+    .eq("user_id", req.user.id)
 
-/* TODO:
-  - Connect projects to Supabase
-  - Retrieve projects belonging to the logged-in user
-  - Create new landscaping projects
-  - Update existing projects
-  - Delete projects
-  - Categorize projects using labels
-  - Search and filter projects
-  - Track project status and progress
-  - Associate projects with properties
-  - Add authentication and authorization
-  - Add input validation and error handling
-*/
+  if (data) {
+    res.status(200).send(data)
+  } else {
+    next()
+  }
+})
 
-export default router;
+// Get a specific project.
+router.get("/:id", requireAuth, async (req, res, next) => {
+
+  const { data } = await req.supabase
+    .from("projects")
+    .select("*")
+    .eq("user_id", req.user.id)
+    .eq("id", req.params.id)
+    .maybeSingle()
+
+  if (data) {
+    res.status(200).send(data)
+  } else {
+    next()
+  }
+
+})
+
+// Post a new project to DB
+router.post("/", requireAuth, async (req, res, next) => {
+
+  const { data } = await req.supabase
+    .from("projects")
+    .insert({ ...req.body, user_id: req.user.id })
+    .select("*")
+    .single()
+
+  if (data) {
+    res.status(200).send(data)
+  } else {
+    next()
+  }
+})
+
+// Update a project
+router.patch("/:id", requireAuth, async (req, res, next) => {
+
+  // Uses column level protections in Supabase to prevent 
+  // update on id, created_at, and RLS protects against user_id 
+  // updates.
+  const { data } = await req.supabase
+    .from("projects")
+    .update(req.body)
+    .eq("user_id", req.user.id)
+    .eq("id", req.params.id)
+    .select("*")
+    .maybeSingle()
+
+  if (data) {
+    res.status(200).send(data)
+  } else {
+    next()
+  }
+})
+
+// Delete a project
+router.delete("/:id", requireAuth, async (req, res, next) => {
+
+  const { data } = await req.supabase
+    .from("projects")
+    .delete()
+    .eq("user_id", req.user.id)
+    .eq("id", req.params.id)
+    .select("*")
+    .maybeSingle()
+
+  if (data) {
+    res.status(200).send(data)
+  } else {
+    next()
+  }
+})
+
+export default router
