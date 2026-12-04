@@ -264,7 +264,7 @@ export default function Properties() {
       const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
       // Retrieve enviromental information using an authenticated request.
-      const response = await fetch(${apiUrl}/api/properties/enviroment, {
+      const response = await fetch(${apiUrl}/api/properties/environment, {
         method: "POST",
         headers: {
           "Content-Type":"application/json",
