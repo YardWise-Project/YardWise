@@ -255,7 +255,7 @@ export default function Properties() {
       const { data: { session }, error: sessionError } = await supabase.auth.getSession();
 
       // Verify that the user has a session.
-      if (sessionError !session) {
+      if (sessionError || !session) {
         setError("Please log in to manage your properties.");
         return;
       }
