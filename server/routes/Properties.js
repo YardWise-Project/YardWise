@@ -95,7 +95,7 @@ router.delete("/:id", requireAuth, async (req, res, next) => {
 })
 
 // Retrieve environmental information for a property.
-router.post("/environment", validateBody, async (req, res) => {
+router.post("/environment", requireAuth, validateBody, async (req, res) => {
   try {
     const property = {};
 
