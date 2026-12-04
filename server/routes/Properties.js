@@ -1,6 +1,5 @@
 import { Router } from "express";
 import { requireAuth } from "../src/middleware/auth.js";
-import { supabase } from "../../web/src/lib/supabase";
 
 // May replace with zod later
 import { validateBody } from "../ExternalAPIs/propertiesAPI.js";
