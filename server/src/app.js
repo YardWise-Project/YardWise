@@ -9,7 +9,6 @@ import projectsRoutes from "../routes/Projects.js";
 import tasksRoutes from "../routes/Tasks.js";
 import budgetRoutes from "../routes/Budget.js";
 import remindersRoutes from "../routes/Reminders.js";
-import authRoutes from "../routes/Auth.js";
 
 // External API routes.
 import propertiesAPI from "../ExternalAPIs/propertiesAPI.js";
@@ -39,7 +38,6 @@ app.use("/api/projects", projectsRoutes);
 app.use("/api/projects/:projectId/tasks", tasksRoutes);
 app.use("/api/projects/:projectId/budget", budgetRoutes);
 app.use("/api/reminders", remindersRoutes);
-app.use("/api/auth", authRoutes);
 
 // Health check.
 app.get("/api/health", (_req, res) => {
@@ -49,12 +47,10 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-/* TODO:
-  - Complete authentication API routes
-  - Add authentication and authorization middleware
-  - Connect application routes to Supabase
-  - Complete input validation
-  - Add centralized error handling
-*/
+app.use('*{splat}', (req, res) => {
+  res.status(404).send({
+    error: "Not found"
+  })
+});
 
 export default app;

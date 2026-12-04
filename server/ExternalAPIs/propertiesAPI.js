@@ -67,8 +67,9 @@ export async function getEnvironmentalData(property) {
   return environmentalData;
 }
 
+// zod may replace this
 // Validate JSON request bodies.
-function validateBody(req, res, next) {
+export function validateBody(req, res, next) {
   if (
     !req.body ||
     typeof req.body !== "object" ||
@@ -81,46 +82,5 @@ function validateBody(req, res, next) {
 
   next();
 }
-
-// Retrieve environmental information for a property.
-router.post("/environment", validateBody, async (req, res) => {
-  try {
-    const property = {};
-
-    // Validate and clean property location fields.
-    for (const field of locationFields) {
-      const value = req.body[field];
-
-      if (value != null && typeof value !== "string") {
-        return res.status(400).json({
-          message: `${field} must be text.`,
-        });
-      }
-
-      property[field] = value?.trim() || null;
-    }
-
-    // Validate US ZIP code format.
-    if (
-      property.zip_code &&
-      !/^\d{5}(-\d{4})?$/.test(property.zip_code)
-    ) {
-      return res.status(400).json({
-        message: "Enter a valid ZIP code.",
-      });
-    }
-
-    // Retrieve environmental information.
-    const environmentalData = await getEnvironmentalData(property);
-
-    res.status(200).json(environmentalData);
-  } catch (error) {
-    console.error("Environmental lookup error:", error.message);
-
-    res.status(500).json({
-      message: "Unable to retrieve environmental information.",
-    });
-  }
-});
 
 export default router;

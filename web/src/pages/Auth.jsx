@@ -1,14 +1,5 @@
-
-/**
- * YardWise Authentication Component
- *
- * TODO:
- * - Implement user registration
- * - Implement user login
- * - Connect to Supabase Auth
- * - Add form validation
- * - Handle authentication errors
- */
+// Functions for user handling
+import { registerUser, login, logout, deleteUser } from "../services/auth";
 
 export default function Auth() {
   return (
