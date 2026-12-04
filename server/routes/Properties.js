@@ -2,7 +2,12 @@ import { Router } from "express";
 import { requireAuth } from "../src/middleware/auth.js";
 
 // May replace with zod later
-import { validateBody } from "../ExternalAPIs/propertiesAPI.js";
+import {
+  validateBody,
+  getEnvironmentalData,
+  locationFields
+} from "../ExternalAPIs/propertiesAPI.js";
+
 
 
 const router = Router();
@@ -95,7 +100,7 @@ router.delete("/:id", requireAuth, async (req, res, next) => {
 })
 
 // Retrieve environmental information for a property.
-router.post("/environment", validateBody, async (req, res) => {
+router.post("/environment", requireAuth, validateBody, async (req, res) => {
   try {
     const property = {};
 
