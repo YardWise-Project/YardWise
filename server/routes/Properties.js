@@ -32,6 +32,7 @@ router.get("/:id", requireAuth, async (req, res, next) => {
 
   const { data } = await req.supabase
     .from("properties")
+    .select("*")
     .eq("user_id", req.user.id)
     .eq("id", req.params.id)
     .maybeSingle()
@@ -68,7 +69,7 @@ router.patch("/:id", requireAuth, async (req, res, next) => {
   // updates.
   const { data } = await req.supabase
     .from("properties")
-    .update("req.body")
+    .update(req.body)
     .eq("user_id", req.user.id)
     .eq("id", req.params.id)
     .select("*")
