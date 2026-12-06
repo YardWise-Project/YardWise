@@ -6,7 +6,7 @@ YardWise is a landscaping and gardening app that helps homeowners and renters pl
 
 **Current Status:** Active development
 
-The frontend, backend, and Supabase configuration have been initialized. The current walking skeleton supports basic garden and plant management through create, read, update, and delete (CRUD) operations. Additional application features are being developed collaboratively by the team.
+The frontend, backend, and Supabase configuration have been initialized. The current walking skeleton supports authenticated project management through create, read, update, and delete (CRUD) operations. Plant API endpoints are initialized, but plant database integration remains under development. Additional application features are being developed collaboratively by the team.
 
 See [docs/requirements.md](docs/requirements.md) for detailed project requirements and goals.
 
@@ -17,7 +17,7 @@ See [docs/requirements.md](docs/requirements.md) for detailed project requiremen
 | Web Frontend | React, JavaScript (JSX), Vite, Tailwind CSS v4 |
 | Backend | Node.js, Express.js, JavaScript |
 | Database | Supabase PostgreSQL |
-| Authentication | Supabase Auth (planned) |
+| Authentication | Supabase Auth (integration in progress) |
 | File Storage | Supabase Storage (planned) |
 | Version Control | Git and GitHub |
 
@@ -114,7 +114,7 @@ Make sure another development server is not already using port `8000`.
 
 ### 6. Supabase Setup
 
-YardWise uses Supabase for its managed PostgreSQL database and planned authentication and storage functionality.
+YardWise uses Supabase for its managed PostgreSQL database, authentication integration, and planned storage functionality.
 
 The database schema is still in progress and needs team review.
 
@@ -133,13 +133,13 @@ Supabase credentials and environment configuration must be set up locally.
 | Supabase client configuration | Complete |
 | Initial database setup | Complete |
 | Backend API route skeletons | Complete |
-| Authentication | Placeholder |
+| Authentication | In progress |
 | Dashboard | Not implemented |
 | Property management | Not implemented |
-| Garden management | Basic CRUD implemented |
-| Plant management | Basic CRUD implemented |
+| Garden management | Basic project CRUD implemented in backend |
+| Plant management | API placeholders implemented |
 | Plant information | Not implemented |
-| Landscaping projects | Not implemented |
+| Landscaping projects | Basic backend CRUD implemented |
 | Budget tracking | Not implemented |
 | Maintenance reminders | Not implemented |
 

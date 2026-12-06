@@ -1,4 +1,3 @@
-
 # Design
 
 ## Overview
@@ -11,7 +10,7 @@ The system consists of a React front end, a Node.js API, and a PostgreSQL databa
 
 The current walking skeleton consists of a React frontend, a Node.js and Express backend API, and a Supabase PostgreSQL database.
 
-The application currently supports basic garden and plant management through GET, POST, PATCH, and DELETE requests.
+The application currently supports authenticated project management through GET, POST, PATCH, and DELETE requests. Plant API endpoints are initialized, but plant database integration remains under development.
 
 The nine core database tables have been created in Supabase. The remaining application features described in this document represent planned functionality unless otherwise identified as implemented.
 
@@ -40,9 +39,28 @@ flowchart TD
 
 ### Current API Interfaces
 
-- `GET /api/health`: returns a successful health response with status `ok`.
-- Garden and plant management uses REST requests and JSON responses.
-- GET retrieves records, POST creates records, PATCH updates records, and DELETE removes records.
+The Express backend exposes REST API endpoints that accept and return JSON.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Returns the backend health status and confirmation message. |
+| GET | `/api/projects` | Retrieves all projects belonging to the authenticated user. |
+| GET | `/api/projects/:id` | Retrieves a specific project belonging to the authenticated user. |
+| POST | `/api/projects` | Creates a project using the JSON request body and authenticated user's ID. |
+| PATCH | `/api/projects/:id` | Updates an existing project using the JSON request body. |
+| DELETE | `/api/projects/:id` | Deletes a project belonging to the authenticated user. |
+| GET | `/api/plants` | Returns a placeholder plant API response. |
+| GET | `/api/plants/:plantId` | Returns a placeholder response containing the requested plant ID. |
+
+Project endpoints require authentication and use the authenticated user's ID to associate and filter database records.
+
+Project creation requires a title according to the current database schema. Requests targeting an individual project require its ID. POST and PATCH requests accept JSON request bodies containing project fields.
+
+Successful project operations return HTTP status 200 and the corresponding database records.
+
+Unmatched requests and project operations that return no data receive HTTP status 404 with a JSON error response.
+
+Plant database integration, plant search, filtering, and detailed plant information retrieval remain under development.
 
 ### Planned Interfaces
 
@@ -63,7 +81,7 @@ Supabase PostgreSQL serves as the primary relational database.
 
 ### Current Data Model
 
-The current Supabase PostgreSQL database contains nine core tables, described below. The walking skeleton supports basic garden and plant management through the backend API.
+The current Supabase PostgreSQL database contains nine core tables, described below. The walking skeleton supports project management through the backend API.
 
 The database schema will continue to evolve as additional application features are implemented.
 
@@ -104,11 +122,11 @@ These future tables are not required for the initial implementation.
 - Deployment procedures will include backups and rollback options to reduce the risk of data loss or application downtime.
 - Changes involving database schemas, authentication, migrations, or deployment require teammate review and testing in a non-production environment before reaching production. Staging and rollback procedures are documented in [README.md](../README.md).
 - **Production Target for Fall:** Our walking skeleton will handle basic requests to our backend API and these requests will be handled using a basic frontend web application. An example of this would be a user wanting to create a project (garden) and adding a plant to it. The types of requests handled will be GET, POST, PATCH, DELETE on these, and when requested, the web app can display accurately a user’s information about their projects that has been retrieved.
-- **Current Deployment Status:** The walking skeleton is functionally complete and operates in a local development environment. The React frontend communicates with the Node.js API and supports GET, POST, PATCH, and DELETE requests for managing gardens and plants. Production hosting has not yet been configured, and the application is not currently accessible through a production URL.
+- **Current Deployment Status:** The walking skeleton operates in a local development environment. The backend API supports authenticated GET, POST, PATCH, and DELETE requests for managing projects. Plant API endpoints currently return placeholder responses. Production hosting has not yet been configured, and the application is not currently accessible through a production URL.
 
 ## Open Questions
 
-- How will user registration and login be implemented using the proposed Supabase Auth service?
+- How will user registration and login be completed using Supabase Auth?
 - Which hosting platform should be selected for the React frontend and Node.js API?
 - Will the proposed Supabase Storage service meet the requirements for uploaded property and project photos?
 - Will plant information and watering recommendations come from a third-party plant information API or an application-local plant database?

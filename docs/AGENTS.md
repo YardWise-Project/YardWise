@@ -18,7 +18,6 @@ AI tools should follow:
 
 - `README.md` — Project overview and setup
 - `CONTRIBUTING.md` — Coding conventions, contribution requirements, testing, reviews, and Definition of Done
-- `docs/WORKFLOW.md` — Accepted contributions and team progress
 
 Follow existing JavaScript and JSX conventions, keep changes focused, and avoid introducing unnecessary features or dependencies.
 
