@@ -4,9 +4,11 @@ YardWise is a landscaping and gardening app that helps homeowners and renters pl
 
 ## Project Overview
 
-**Current Status:** Initial project setup / Development skeleton
+**Current Status:** Active development
 
-The frontend, backend, and Supabase configuration have been initialized. Application features will be developed collaboratively by the team.
+The frontend, backend, and Supabase configuration have been initialized. Application features are being developed collaboratively by the team.
+
+See [docs/requirements.md](docs/requirements.md) for detailed project requirements and goals.
 
 ## Technology Stack
 
@@ -145,14 +147,15 @@ Supabase credentials and environment configuration must be set up locally.
 Future features may include:
 
 - User registration and login
-- Property and yard profiles
+- Property and project management
 - Garden and plant management
-- Plant recommendations
-- Landscaping project planning
-- Budget and expense tracking
+- Plant information and recommendations
 - Maintenance schedules and reminders
+- Budget and expense tracking
 - Garden photo uploads
 - Weather information
+
+See [docs/requirements.md](docs/requirements.md) for current project scope and priorities.
 
 ## Team Development Workflow
 
@@ -231,8 +234,9 @@ Do not merge code with failing required checks.
 
 Before changes reach production, the team will test frontend and backend changes in the local development environment.
 
-GitHub Actions will run automated tests and build checks on pull requests. Changes involving database schemas, authentication, migrations, or deployment will require teammate review before merging into `main`.
+GitHub Actions will run automated tests and build checks on pull requests.
 
+Changes involving database schemas, authentication, migrations, or deployment will require teammate review and testing in a non-production environment before being applied to production.
 
 ### Rollback Strategy
 
@@ -240,8 +244,9 @@ If a change introduces a bug or breaks existing functionality, the team will rev
 
 After reverting the change, automated CI checks will be rerun to verify that the application works correctly.
 
-If a deployed version fails, the team will restore the last known working version. Database changes will require a separate recovery procedure to prevent data loss.
+If a deployed version fails, the team will restore the last known working version.
 
+Database changes must include a documented rollback or recovery plan before being applied to production to prevent data loss.
 
 ## Repository
 

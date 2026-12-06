@@ -100,6 +100,8 @@ You do not need to start the backend separately for this command. Stop any exist
 
 The default branch is `main`. Development should take place on a separate branch.
 
+Do not commit directly to `main` or force-push the default branch. All changes must go through a reviewed pull request.
+
 Branch naming best practices:
 
 - Use lowercase letters and hyphens.
@@ -158,6 +160,8 @@ Reference related Jira tasks when applicable:
 feat: add search functionality (YAR-14)
 ```
 
+Commit messages must describe what changed and why. Noisy branches must be squashed when merging.
+
 ## Code Style, Linting & Formatting
 
 YardWise uses JavaScript and JSX for its React frontend and JavaScript for its Express backend.
@@ -197,7 +201,6 @@ Frontend and backend formatting conventions should remain consistent with the ex
 
 Automated linting and formatting checks will be expanded as the project progresses.
 
-Dristi will document the frontend linting commands, and Savhanna will document the testing commands by Sprint 3.
 
 ## Testing
 
@@ -250,7 +253,6 @@ The build step verifies that Vite can produce the frontend build output.
 
 ### Future Testing Improvements
 
-The team plans to expand automated testing and document verified development commands by Sprint 3.
 
 Until all planned CI checks are implemented, contributors must manually run `npm run check` and document any known failures or limitations.
 
@@ -281,6 +283,8 @@ Every team member must complete at least one piece of accepted work per sprint.
 Accepted work must meet the task requirements and the team's Definition of Done. Code contributions are verified through merged GitHub Pull Requests, while Jira tracks the related tasks and sprint progress.
 
 Each member's accepted work will also be recorded in the course sprint notes using the required contribution lines.
+
+Team members must use their own GitHub accounts for contributions and reviews. Contribution lines in sprint notes must match the recorded work.
 
 ### Where Work Is Recorded
 
@@ -330,6 +334,8 @@ Team members should review Pull Requests within 48 hours or notify the team if a
 
 The team will follow up on Pull Requests that remain unreviewed for more than 48 hours.
 
+Changes involving database schemas, authentication, migrations, or deployment must receive teammate approval and be tested in a non-production environment before reaching production. Follow the staging and rollback procedures documented in [README.md](README.md).
+
 ## CI/CD
 
 GitHub Actions is used for continuous integration, with additional checks planned.
@@ -348,7 +354,7 @@ Existing and planned checks include:
 - Configuration validation
 - Security and dependency checks
 
-Required CI checks must pass before merging once configured as required.
+CI runs automated checks on every Pull Request into `main`. All required CI checks must pass before merging.
 
 Until all planned CI checks are in place, contributors can use `npm run check` to verify applicable tests, linting, and builds locally.
 
@@ -372,6 +378,10 @@ Backend routes that access user data must implement authentication and authoriza
 
 Report potential security problems directly to the team.
 
+Do not commit generated build artifacts or dependency directories. Large binary files must be kept outside Git or managed using Git LFS.
+
+If a secret is accidentally committed, immediately revoke or rotate it and document the action in the commit that removes it.
+
 ## Documentation Expectations
 
 Update documentation when changes affect:
@@ -387,7 +397,7 @@ Relevant documentation includes:
 
 - `README.md`
 - `CONTRIBUTING.md`
-- `AGENTS.md`
+- `docs/AGENTS.md`
 - Project documentation in `docs/`
 
 ## Release Process
