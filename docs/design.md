@@ -65,6 +65,7 @@ These future tables are not required for the initial implementation.
 - Database migrations will manage changes to the YardWise data structure.
 - Deployment procedures will include backups and rollback options to reduce the risk of data loss or application downtime.
 - Production Target for Fall: Our walking skeleton will handle basic requests to our backend API and these requests will be handled using a basic frontend web application. An example of this would be a user wanting to create a project (garden) and adding a plant to it. The types of requests handled will be GET, POST, PATCH, DELETE on these, and when requested, the web app can display accurately a user’s information about their projects that has been retrieved.
+- Current Deployment Status: The walking skeleton is functionally complete and operates in a local development environment. The React frontend communicates with the Node.js API and supports GET, POST, PATCH, and DELETE requests for managing gardens and plants. Production hosting has not yet been configured, and the application is not currently accessible through a production URL.
 
 
 
