@@ -6,7 +6,7 @@ YardWise is a landscaping and gardening app that helps homeowners and renters pl
 
 **Current Status:** Active development
 
-The frontend, backend, and Supabase configuration have been initialized. Application features are being developed collaboratively by the team.
+The frontend, backend, and Supabase configuration have been initialized. The current walking skeleton supports basic garden and plant management through create, read, update, and delete (CRUD) operations. Additional application features are being developed collaboratively by the team.
 
 See [docs/requirements.md](docs/requirements.md) for detailed project requirements and goals.
 
@@ -136,7 +136,8 @@ Supabase credentials and environment configuration must be set up locally.
 | Authentication | Placeholder |
 | Dashboard | Not implemented |
 | Property management | Not implemented |
-| Garden management | Not implemented |
+| Garden management | Basic CRUD implemented |
+| Plant management | Basic CRUD implemented |
 | Plant information | Not implemented |
 | Landscaping projects | Not implemented |
 | Budget tracking | Not implemented |
@@ -148,7 +149,7 @@ Future features may include:
 
 - User registration and login
 - Property and project management
-- Garden and plant management
+- Expanded garden and plant management
 - Plant information and recommendations
 - Maintenance schedules and reminders
 - Budget and expense tracking
