@@ -235,7 +235,8 @@ Examples include:
 - Checking that navigation routes display the expected pages
 - Verifying backend API endpoints return expected responses
 - Testing forms and user interactions
-- Checking authentication and database operations once implemented
+- Checking garden and plant CRUD operations and database persistence
+- Checking authentication once implemented
 
 The backend health check can be verified at:
 
@@ -266,9 +267,9 @@ Before merging into `main`, all applicable checks must pass.
 | Code reviewed for correctness | PR checklist | 1 | James |
 | Documentation updated | PR checklist | 1 | Anthony |
 | Lint checks pass | GitHub Actions lint job | 2–3 | Dristi |
-| No secrets or critical security issues | Security scanning CI job | 4 | James |
+| No secrets or critical security issues | Manual review; security scanning CI job status to be verified | 4 | James |
 | Build succeeds | GitHub Actions build job | 3 | Anthony |
-| Teammate PR approval | GitHub PR review; branch protection planned | 1 | Dristi |
+| Teammate PR approval | GitHub PR review and branch protection | 1 | Dristi |
 | Sprint tasks tracked and assigned | Jira project board | 1 | Dristi |
 | Repository structure and setup documented | Manual repository and documentation review | 1 | Savhanna |
 

@@ -6,7 +6,7 @@ Gardeners often struggle to keep track of their plants and watering schedules, e
 ## Functional requirements
 Priority labels use MoSCoW: product necessity, not build order.
 
-- **FR-1 (Must):** Users can create, edit, and delete properties and associated projects. Acceptance: properties and projects persist after refreshing or reopening the web app.
+- **FR-1 (Must):** Users can create, edit, and delete properties and associated projects. Acceptance: created and edited properties and projects retain their saved values after refreshing or reopening the web app, and deleted records no longer appear.
 - **FR-2 (Must):** Users can search for plants using a third-party plant information API or an application-local plant database and add them to their projects. Acceptance: plant information and available watering recommendations are retrieved when a plant is added.
 - **FR-3 (Must):** Retrieved plant information is stored in Yardwise's cloud database. Acceptance: saved plants can be accessed without requesting their information from an external source again.
 - **FR-4 (Must):** Users can view, edit, and remove plants within their projects. Acceptance: changes are saved and displayed in the correct project.
@@ -17,17 +17,19 @@ Priority labels use MoSCoW: product necessity, not build order.
 - **FR-9 (Must):** Users can opt in to or out of daily watering reminders. Acceptance: users who enable reminders receive daily reminders for scheduled watering tasks, and users who disable reminders do not.
 
 ## Non-functional requirements
-- **NFR-1 (Must):** Property, project, garden, plant, and watering data is stored in a cloud-hosted database and persists across sessions.
-- **NFR-2 (Must):** Users can only access and modify their own property, project, garden, and plant care data.
-- **NFR-3 (Should):** Common API requests complete within 2 seconds under normal operating conditions.
-- **NFR-4 (Must):** Frontend-to-backend communication uses HTTPS in deployed environments.
+- **NFR-1 (Must):** Property, project, garden, plant, and watering data is stored in a cloud-hosted database and persists across sessions. Acceptance: saved records remain available after signing out and signing back in.
+- **NFR-2 (Must):** Users can only access and modify their own property, project, garden, and plant care data. Acceptance: authorization tests verify that a second user cannot read or modify another user’s records.
+- **NFR-3 (Should):** Common API requests complete within 2 seconds under normal operating conditions. Acceptance: measure elapsed response time for representative garden and plant API requests using typical test data; each measured request completes within 2 seconds.
+- **NFR-4 (Must):** Frontend-to-backend communication uses HTTPS in deployed environments. Acceptance: browser network inspection confirms deployed API requests use HTTPS.
 - **NFR-5 (Must):** Yardwise is accessible through a stable, publicly available production URL. Acceptance: external users can access the deployed web application without assistance from the development team.
 
-## Constraints
+## Design Constraints
 - **C-1:** Yardwise is a web application with a separate backend API.
 - **C-2:** The backend manages all database operations; the frontend does not connect directly to the database.
 - **C-3:** Plant information and watering recommendations originate from a third-party plant API or an application-local plant database.
 - **C-4:** Plant information is stored in Yardwise's cloud database when a user adds a plant.
+
+## Constraints
 - **C-5:** Available plant information and watering recommendations are limited by the data provided by the selected plant information source.
 - **C-6:** If a third-party plant API is used, usage is subject to provider-defined rate limits and service availability.
 - **C-7:** Cloud hosting and database usage are subject to provider-defined resource limits.
